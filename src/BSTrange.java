@@ -1,5 +1,3 @@
-import org.w3c.dom.Node;
-
 public class BSTrange {
     private int nextSlot; // next free position in the result array
 
