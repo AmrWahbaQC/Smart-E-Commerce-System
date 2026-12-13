@@ -198,18 +198,30 @@ public class BST {
 
     // ================= BST-D: Tree Statistics =================
     public int size() {
-        // TODO: BST-D
-        return 0;
+        return sizeRec(root);
+    }
+    private int sizeRec(BSTNode node) {
+        if(node == null) {return 0;}
+        return 1 + sizeRec(node.left) + sizeRec(node.right);
     }
 
     public int height() {
-        // TODO: BST-D
-        return 0;
+        return recHeight(root);
+    }
+    private int recHeight(BSTNode node) {
+        if(node == null) {return 0;}
+        int leftH = recHeight(node.left);
+        int rightH = recHeight(node.right);
+        return 1 + Math.max(leftH, rightH);
     }
 
     public int countLeaves() {
-        // TODO: BST-D
-        return 0;
+        return RecCountLeaves(root);
+    }
+    private int RecCountLeaves(BSTNode node) {
+        if(node == null) {return 0;}
+        if(node.left == null && node.right == null) {return 1;}
+        return RecCountLeaves(node.left) + RecCountLeaves(node.right);
     }
 
     // ================= BST-E: Range and Budget =================
