@@ -17,7 +17,8 @@ public class BST {
 
     // ================= BST-A: Insert and Print =================
     public void insert(Product product) {
-        if (product == null) return;
+        if (product == null)
+            return;
         BSTNode node = new BSTNode(product);
         if (root == null) {
             root = node;
@@ -53,7 +54,8 @@ public class BST {
     }
 
     private void inorderRec(BSTNode node) {
-        if (node == null) return;
+        if (node == null)
+            return;
         inorderRec(node.left);
         System.out.println(node.data);
         inorderRec(node.right);
@@ -68,7 +70,8 @@ public class BST {
     }
 
     private void preorderRec(BSTNode node) {
-        if (node == null) return;
+        if (node == null)
+            return;
         System.out.println(node.data);
         preorderRec(node.left);
         preorderRec(node.right);
@@ -83,7 +86,8 @@ public class BST {
     }
 
     private void postorderRec(BSTNode node) {
-        if (node == null) return;
+        if (node == null)
+            return;
         postorderRec(node.left);
         postorderRec(node.right);
         System.out.println(node.data);
@@ -98,7 +102,8 @@ public class BST {
     }
 
     private void reverseInorderRec(BSTNode node) {
-        if (node == null) return;
+        if (node == null)
+            return;
         reverseInorderRec(node.right);
         System.out.println(node.data);
         reverseInorderRec(node.left);
@@ -113,7 +118,8 @@ public class BST {
     }
 
     private void displayTreeRec(BSTNode node, int level) {
-        if (node == null) return;
+        if (node == null)
+            return;
         displayTreeRec(node.right, level + 1);
         for (int i = 0; i < level; i++) {
             System.out.print("    ");
@@ -126,20 +132,24 @@ public class BST {
     public Product[] searchPrice(int price) {
         int matches = countPriceMatches(root, price);
         Product[] result = new Product[matches];
-        int[] index = {0};
+        int[] index = { 0 };
         collectPriceMatches(root, price, result, index);
         return result;
     }
 
     private int countPriceMatches(BSTNode node, int price) {
-        if (node == null) return 0;
-        if (price < node.data.price) return countPriceMatches(node.left, price);
-        if (price > node.data.price) return countPriceMatches(node.right, price);
+        if (node == null)
+            return 0;
+        if (price < node.data.price)
+            return countPriceMatches(node.left, price);
+        if (price > node.data.price)
+            return countPriceMatches(node.right, price);
         return 1 + countPriceMatches(node.left, price) + countPriceMatches(node.right, price);
     }
 
     private void collectPriceMatches(BSTNode node, int price, Product[] result, int[] index) {
-        if (node == null) return;
+        if (node == null)
+            return;
         if (price < node.data.price) {
             collectPriceMatches(node.left, price, result, index);
         } else if (price > node.data.price) {
@@ -152,16 +162,20 @@ public class BST {
     }
 
     public Product findMin() {
-        if (root == null) return null;
+        if (root == null)
+            return null;
         BSTNode current = root;
-        while (current.left != null) current = current.left;
+        while (current.left != null)
+            current = current.left;
         return current.data;
     }
 
     public Product findMax() {
-        if (root == null) return null;
+        if (root == null)
+            return null;
         BSTNode current = root;
-        while (current.right != null) current = current.right;
+        while (current.right != null)
+            current = current.right;
         return current.data;
     }
 
@@ -172,15 +186,18 @@ public class BST {
     }
 
     private BSTNode deleteHelper(BSTNode node, Product key) {
-        if (node == null) return null;
+        if (node == null)
+            return null;
         int cmp = compare(key, node.data);
         if (cmp < 0) {
             node.left = deleteHelper(node.left, key);
         } else if (cmp > 0) {
             node.right = deleteHelper(node.right, key);
         } else {
-            if (node.left == null) return node.right;
-            if (node.right == null) return node.left;
+            if (node.left == null)
+                return node.right;
+            if (node.right == null)
+                return node.left;
             BSTNode successor = minNode(node.right);
             node.data = successor.data;
             node.right = deleteHelper(node.right, successor.data);
@@ -189,7 +206,8 @@ public class BST {
     }
 
     private BSTNode minNode(BSTNode node) {
-        while (node.left != null) node = node.left;
+        while (node.left != null)
+            node = node.left;
         return node;
     }
 
@@ -199,7 +217,8 @@ public class BST {
     }
 
     private int sizeRec(BSTNode node) {
-        if (node == null) return 0;
+        if (node == null)
+            return 0;
         return 1 + sizeRec(node.left) + sizeRec(node.right);
     }
 
@@ -208,7 +227,8 @@ public class BST {
     }
 
     private int heightRec(BSTNode node) {
-        if (node == null) return 0;
+        if (node == null)
+            return 0;
         return 1 + Math.max(heightRec(node.left), heightRec(node.right));
     }
 
@@ -217,23 +237,27 @@ public class BST {
     }
 
     private int countLeavesRec(BSTNode node) {
-        if (node == null) return 0;
-        if (node.left == null && node.right == null) return 1;
+        if (node == null)
+            return 0;
+        if (node.left == null && node.right == null)
+            return 1;
         return countLeavesRec(node.left) + countLeavesRec(node.right);
     }
 
     // ================= BST-E: Range and Budget =================
     public Product[] searchRange(int min, int max) {
-        if (root == null || min > max) return new Product[0];
+        if (root == null || min > max)
+            return new Product[0];
         int count = countRangeMatches(root, min, max);
         Product[] result = new Product[count];
-        int[] index = {0};
+        int[] index = { 0 };
         collectRangeMatches(root, min, max, result, index);
         return result;
     }
 
     private int countRangeMatches(BSTNode node, int min, int max) {
-        if (node == null) return 0;
+        if (node == null)
+            return 0;
         if (node.data.price < min) {
             return countRangeMatches(node.right, min, max);
         }
@@ -244,7 +268,8 @@ public class BST {
     }
 
     private void collectRangeMatches(BSTNode node, int min, int max, Product[] result, int[] index) {
-        if (node == null) return;
+        if (node == null)
+            return;
         if (node.data.price > min) {
             collectRangeMatches(node.left, min, max, result, index);
         }
@@ -257,7 +282,8 @@ public class BST {
     }
 
     public Product findClosest(int budget) {
-        if (root == null) return null;
+        if (root == null)
+            return null;
         BSTNode current = root;
         Product closest = root.data;
 
@@ -268,8 +294,8 @@ public class BST {
             if (currentDiff < closestDiff) {
                 closest = current.data;
             } else if (currentDiff == closestDiff) {
-                if (current.data.price < closest.price ||
-                   (current.data.price == closest.price && current.data.productId < closest.productId)) {
+                if (current.data.price < closest.price
+                        || (current.data.price == closest.price && current.data.productId < closest.productId)) {
                     closest = current.data;
                 }
             }
@@ -287,27 +313,30 @@ public class BST {
 
     // ================= Task 7: Top-K =================
     public Product[] topKCheapest(int k) {
-        if (root == null || k <= 0) return new Product[0];
+        if (root == null || k <= 0)
+            return new Product[0];
         int total = size();
         int limit = Math.min(k, total);
         Product[] result = new Product[limit];
-        int[] index = {0};
+        int[] index = { 0 };
         collectCheapest(root, limit, result, index);
         return shrinkIfNeeded(result, index[0]);
     }
 
     public Product[] topKExpensive(int k) {
-        if (root == null || k <= 0) return new Product[0];
+        if (root == null || k <= 0)
+            return new Product[0];
         int total = size();
         int limit = Math.min(k, total);
         Product[] result = new Product[limit];
-        int[] index = {0};
+        int[] index = { 0 };
         collectExpensive(root, limit, result, index);
         return shrinkIfNeeded(result, index[0]);
     }
 
     private void collectCheapest(BSTNode node, int k, Product[] result, int[] index) {
-        if (node == null || index[0] >= k) return;
+        if (node == null || index[0] >= k)
+            return;
         collectCheapest(node.left, k, result, index);
         if (index[0] < k) {
             result[index[0]++] = node.data;
@@ -316,7 +345,8 @@ public class BST {
     }
 
     private void collectExpensive(BSTNode node, int k, Product[] result, int[] index) {
-        if (node == null || index[0] >= k) return;
+        if (node == null || index[0] >= k)
+            return;
         collectExpensive(node.right, k, result, index);
         if (index[0] < k) {
             result[index[0]++] = node.data;
@@ -325,9 +355,11 @@ public class BST {
     }
 
     private Product[] shrinkIfNeeded(Product[] arr, int actualSize) {
-        if (actualSize == arr.length) return arr;
+        if (actualSize == arr.length)
+            return arr;
         Product[] trimmed = new Product[actualSize];
-        for (int i = 0; i < actualSize; i++) trimmed[i] = arr[i];
+        for (int i = 0; i < actualSize; i++)
+            trimmed[i] = arr[i];
         return trimmed;
     }
 }
