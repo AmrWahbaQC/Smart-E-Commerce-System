@@ -1,4 +1,3 @@
-
 public class OrderQueue {
     public static final int CAPACITY = 5;
     private Order[] items = new Order[CAPACITY];
@@ -19,8 +18,7 @@ public class OrderQueue {
     }
 
     public boolean enqueue(Order o) {
-        if (isFull())
-            return false;
+        if (isFull()) return false;
         rear = (rear + 1) % CAPACITY;
         items[rear] = o;
         count++;
@@ -28,8 +26,7 @@ public class OrderQueue {
     }
 
     public Order dequeue() {
-        if (isEmpty())
-            return null;
+        if (isEmpty()) return null;
         Order o = items[front];
         items[front] = null;
         front = (front + 1) % CAPACITY;
@@ -40,15 +37,20 @@ public class OrderQueue {
     public boolean containsProduct(int productId) {
         for (int i = 0; i < count; i++) {
             Order o = items[(front + i) % CAPACITY];
-            for (int j = 0; j < o.itemCount; j++)
-                if (o.productIds[j] == productId)
-                    return true;
+            for (int j = 0; j < o.itemCount; j++) {
+                if (o.productIds[j] == productId) return true;
+            }
         }
         return false;
     }
 
     public void display() {
-        for (int i = 0; i < count; i++)
+        if (isEmpty()) {
+            System.out.println("No pending orders.");
+            return;
+        }
+        for (int i = 0; i < count; i++) {
             items[(front + i) % CAPACITY].display();
+        }
     }
 }
