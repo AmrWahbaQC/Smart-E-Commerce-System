@@ -7,7 +7,7 @@ public class Order {
     public int[] prices;
 
     public Order(int orderId, int[] productIds, String[] names,
-            int[] quantities, int[] prices, int itemCount) {
+                 int[] quantities, int[] prices, int itemCount) {
         this.orderId = orderId;
         this.itemCount = itemCount;
         this.productIds = new int[itemCount];
@@ -23,8 +23,13 @@ public class Order {
     }
 
     public void display() {
-        System.out.println("Order #" + orderId);
-        for (int i = 0; i < itemCount; i++)
-            System.out.println("  " + names[i] + " x" + quantities[i] + " @ " + prices[i]);
+        System.out.println("=== Order Receipt #" + orderId + " ===");
+        int total = 0;
+        for (int i = 0; i < itemCount; i++) {
+            int sub = quantities[i] * prices[i];
+            total += sub;
+            System.out.println("  [" + productIds[i] + "] " + names[i] + " x" + quantities[i] + " @ " + prices[i] + " = " + sub);
+        }
+        System.out.println("Order Total: " + total);
     }
 }
