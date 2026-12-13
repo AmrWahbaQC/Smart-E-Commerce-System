@@ -5,8 +5,6 @@ public class BST {
         this.root = null;
     }
 
-    // Order: price first, then productId. Smaller goes left.
-    /// @return -1 if a < b, 1 if a > b, 0 if same product.
     public int compare(Product a, Product b) {
         if (a.price != b.price)
             return a.price < b.price ? -1 : 1;
@@ -84,10 +82,7 @@ public class BST {
 
     }
 
-    /**
-     * Call {@link #inorder(BSTNode)} without make user need to pass root.
-     * Displays all products in the tree sorted from cheapest to most expensive.
-     */
+   
     public void display() {
         if (root == null) {
             System.out.println("Tree is empty.");
